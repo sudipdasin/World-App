@@ -1,7 +1,7 @@
 name: Sync latest release to repository homepage
+# Archived; GitHub Actions blocked by usage/billing. CircleCI is authoritative.
+# This job intentionally cannot run, even if GitHub billing later changes.
 on:
-  release:
-    types: [published, edited]
   workflow_dispatch:
 
 permissions:
@@ -13,6 +13,7 @@ concurrency:
 
 jobs:
   update-homepage:
+    if: ${{ false }} # Dormant archival fallback; use CircleCI
     runs-on: ubuntu-latest
     steps:
       - name: Checkout default branch
