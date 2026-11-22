@@ -1,0 +1,27 @@
+# CircleCI is the only executable CI provider while GitHub Actions is blocked
+# by account usage limits and billing. See docs/CI_PROVIDER_POLICY.md.
+# Repository contains documentation only at this stage; this is a smoke gate,
+# NOT an application build, packaging job or release publication.
+version: 2.1
+jobs:
+  repository-baseline:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: small
+    steps:
+      - checkout
+      - run:
+          name: Validate tracked documentation and CI policy (no secrets)
+          command: |
+            set -eu
+            python - <<'PY'
+            from pathlib import Path
+            assert Path('README.md').read_text(encoding='utf-8').strip()
+            policy = Path('docs/CI_PROVIDER_POLICY.md').read_text(encoding='utf-8')
+            assert 'CircleCI' in policy and 'billing' in policy
+            print('Repository docs and CircleCI policy OK; application tests are NOT implemented')
+            PY
+workflows:
+  read-only-baseline:
+    jobs:
+      - repository-baseline
